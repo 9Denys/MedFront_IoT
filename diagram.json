@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Денис Данченко",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 67.2, "left": 350.4, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -90,
+      "left": 210,
+      "attrs": { "temperature": "34.1", "humidity": "51" }
+    },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": 100, "left": 620, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-mfrc522", "id": "rfid1", "top": 260, "left": 210, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc1", "top": 270, "left": 520, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": -20, "left": 520, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "dht1:VCC", "orange", [] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v32.7", "h43.8", "v163.2" ] ],
+    [ "dht1:SDA", "esp:15", "purple", [ "v13.5", "h255.1", "v201.6" ] ],
+    [ "vcc1:VCC", "lcd1:VCC", "red", [ "h46.4", "v-156.54" ] ],
+    [ "gnd1:GND", "lcd1:GND", "black", [] ],
+    [ "lcd1:SDA", "esp:21", "green", [] ],
+    [ "lcd1:SCL", "esp:22", "blue", [ "v2.7", "h-96", "v-48" ] ],
+    [ "rfid1:VCC", "esp:3V3", "red", [] ],
+    [ "rfid1:GND", "esp:GND.1", "black", [] ],
+    [ "rfid1:SDA", "esp:5", "yellow", [] ],
+    [ "rfid1:SCK", "esp:18", "blue", [] ],
+    [ "rfid1:MOSI", "esp:23", "green", [] ],
+    [ "rfid1:MISO", "esp:19", "purple", [] ],
+    [ "rfid1:RST", "esp:4", "white", [] ]
+  ],
+  "dependencies": {}
+}
